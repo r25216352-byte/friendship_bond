@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Friendship Forever 🤍 | From Rimsha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --pink:#ffb6c1;
+  --lightpink:#ffe6f1;
+  --brown:#a36b3b;
+  --gift-gradient:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",sans-serif;}
+body{
+  background: linear-gradient(135deg, #ffe6f1, #fff0f8);
+  color:#222;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* Hearts animation */
+.hearts{position:fixed; inset:0; z-index:1; pointer-events:none;}
+.heart{position:absolute;width:14px;height:14px;background:#ff4d6d;transform:rotate(45deg);animation:fall 6s linear infinite;opacity:0;}
+.heart:before,.heart:after{content:""; position:absolute; width:14px; height:14px; background:#ff4d6d; border-radius:50%;}
+.heart:before{top:-7px;left:0;}
+.heart:after{left:7px;top:0;}
+@keyframes fall{
+  0%{opacity:0; transform:translateY(-20px) rotate(45deg);}
+  20%{opacity:1;}
+  100%{opacity:0; transform:translateY(110vh) rotate(45deg);}
+}
+
+/* Screens */
+.screen{
+  display:none;
+  height:100vh;
+  width:100vw;
+  position:relative;
+  z-index:2;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+}
+.active{display:flex;}
+.glow{text-shadow:0 0 10px #ff7fae,0 0 20px #ff7fae;}
+.fade{animation:fade 1.5s forwards;}
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1;}
+}
+.btn{
+  margin-top:25px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff5ea0,#ff9bd6);
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 0 15px rgba(255,95,160,0.6);
+}
+input{
+  padding:12px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+  outline:none;
+  margin-top:20px;
+  width:90%;
+  max-width:320px;
+}
+
+/* Envelope */
+.envelope{
+  width:220px;
+  height:140px;
+  background:var(--brown);
+  border-radius:6px;
+  cursor:pointer;
+  position:relative;
+  box-shadow:0 0 20px rgba(163,107,59,0.35);
+}
+.envelope:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  background:#c58b4f;
+}
+.letter{
+  display:none;
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  max-width:520px;
+  margin-top:25px;
+  line-height:1.7;
+  box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Gift */
+.gift{
+  width:150px;
+  height:150px;
+  background:var(--gift-gradient);
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(255,154,158,0.7);
+  position:relative;
+}
+.gift:before,.gift:after{
+  content:"";
+  position:absolute;
+  background:#fff;
+}
+.gift:before{
+  width:100%;
+  height:18px;
+  top:50%;
+  transform:translateY(-50%);
+}
+.gift:after{
+  height:100%;
+  width:18px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+/* Memory frame */
+.memory-frame{
+  width:180px;
+  height:180px;
+  border-radius:16px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  margin-top:20px;
+  display:none;
+}
+.memory-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Teddy Scene */
+#teddyScene{
+  margin-top:30px;
+  width:100%;
+  max-width:600px;
+  display:flex;
+  justify-content:space-around;
+  align-items:flex-end;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.teddy{
+  position:relative;
+  width:100px;
+  height:120px;
+  transition:0.4s;
+}
+.ear{
+  width:35px;
+  height:35px;
+  background:#d78e6e;
+  border-radius:50%;
+  position:absolute;
+  top:-15px;
+}
+.ear.left{left:-10px;}
+.ear.right{right:-10px;}
+.face{
+  width:100px;
+  height:100px;
+  background:#d78e6e;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+.eye{
+  width:12px;
+  height:12px;
+  background:#000;
+  border-radius:50%;
+  margin-top:30px;
+}
+.mouth{
+  width:20px;
+  height:20px;
+  border-bottom:8px solid #000;
+  border-radius:50%;
+  position:absolute;
+  bottom:50px;
+  left:50%;
+  transform:translateX(-50%);
+}
+.teddy-name{
+  margin-top:10px;
+  color:#ff4d6d;
+  font-weight:600;
+}
+
+/* Teddy mobile fix (ONLY CHANGE) */
+@media(max-width:600px){
+  .teddy{width:85px;height:105px;}
+  .face{width:85px;height:85px;}
+  .ear{width:28px;height:28px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<!-- Screen 0 -->
+<div class="screen active" id="s0">
+  <h2 class="glow fade">Meri Best Friends Ke Liye 🤍</h2>
+  <p class="fade">Dream • Khani • Cecelia • Aira</p>
+  <input type="password" id="pass" placeholder="Apna password daalain 💖">
+  <button class="btn" onclick="unlock()">Unlock 💖</button>
+</div>
+
+<!-- Screen 1 -->
+<div class="screen" id="s1">
+  <h2 class="glow fade">Dosti hamesha ke liye 💫</h2>
+  <button class="btn" onclick="next(1)">Journey Shuru Karein</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="s2">
+  <h2 class="fade">Ek Special Letter Aap Ke Liye</h2>
+  <div class="envelope" onclick="openLetter()"></div>
+  <div class="letter fade" id="letter">
+    <p>
+      Pyari Dream, Khani, Cecelia aur Aira,<br><br>
+      Kuch rishte khamosh hote hain lekin hamesha goonj te rehte hain.
+    </p>
+    <button class="btn" onclick="next(2)">Gifts Dekhein</button>
+  </div>
+</div>
+
+<!-- Gift 1 -->
+<div class="screen" id="s3">
+  <h2>Gift #1 🎁</h2>
+  <div class="gift" onclick="openGift(1)"></div>
+  <div class="memory-frame" id="f1"><img src="pic1.jpeg"></div>
+  <button class="btn" onclick="next(3)">Next Gift</button>
+</div>
+
+<!-- Gift 2 -->
+<div class="screen" id="s4">
+  <h2>Gift #2 🎁</h2>
+  <div class="gift" onclick="openGift(2)"></div>
+  <div class="memory-frame" id="f2"><img src="pic2.jpeg"></div>
+  <button class="btn" onclick="next(4)">Next Gift</button>
+</div>
+
+<!-- Gift 3 -->
+<div class="screen" id="s5">
+  <h2>Gift #3 🎁</h2>
+  <div class="gift" onclick="openGift(3)"></div>
+  <div class="memory-frame" id="f3"><img src="pic3.jpeg"></div>
+  <button class="btn" onclick="next(5)">Teddy Scene</button>
+</div>
+
+<!-- Teddy Screen -->
+<div class="screen" id="s6">
+  <h2 class="glow">Hamari Cute Teddy Friends 🧸</h2>
+  <div id="teddyScene">
+    <div class="teddy"><div class="ear left"></div><div class="ear right"></div><div class="face"><div class="eye"></div><div class="eye"></div><div class="mouth"></div></div><div class="teddy-name">Dream</div></div>
+    <div class="teddy"><div class="ear left"></div><div class="ear right"></div><div class="face"><div class="eye"></div><div class="eye"></div><div class="mouth"></div></div><div class="teddy-name">Khani</div></div>
+    <div class="teddy"><div class="ear left"></div><div class="ear right"></div><div class="face"><div class="eye"></div><div class="eye"></div><div class="mouth"></div></div><div class="teddy-name">Cecelia</div></div>
+    <div class="teddy"><div class="ear left"></div><div class="ear right"></div><div class="face"><div class="eye"></div><div class="eye"></div><div class="mouth"></div></div><div class="teddy-name">Aira</div></div>
+  </div>
+  <button class="btn" onclick="next(6)">Final Message</button>
+</div>
+
+<!-- Final -->
+<div class="screen" id="s7">
+  <h2 class="glow">Dosti Hamesha Ke Liye 🤍</h2>
+  <p>Hamesha aapki Dost,<br><strong>Rimsha</strong></p>
+</div>
+
+<script>
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDuration=(3+Math.random()*5)+"s";
+  document.getElementById("hearts").appendChild(h);
+}
+
+function unlock(){
+  if(document.getElementById("pass").value.toLowerCase()==="rimsha"){
+    document.getElementById("bgMusic").play();
+    next(0);
+  }else alert("Galat password 💖");
+}
+function next(n){
+  document.getElementById("s"+n).classList.remove("active");
+  document.getElementById("s"+(n+1)).classList.add("active");
+}
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+}
+function openGift(n){
+  document.getElementById("f"+n).style.display="block";
+}
+</script>
+
+</body>
+</html>
